@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDICO Database Documentation</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page { page-break-after: always; margin: 0; }
+            .page:last-child { page-break-after: avoid; }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        .documentation {
+            max-width: 210mm;
+            margin: 0 auto;
+        }
+        
+        .page {
+            background: white;
+            padding: 20mm;
+            min-height: 297mm;
+        }
+        
+        h1 {
+            color: #0d7377;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #14a085;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #0d7377;
+            font-size: 1.8rem;
+            margin: 25px 0 15px 0;
+            border-left: 5px solid #14a085;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #0a5d61;
+            font-size: 1.3rem;
+            margin: 20px 0 10px 0;
+        }
+        
+        .table-container {
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            background: #0d7377;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: #0d7377;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="documentation">
+        <!-- Page 1: Title and Overview -->
+        <div class="page">
+            <h1>MEDICO Database Documentation</h1>
+            <div style="text-align: center; margin: 40px 0;">
+                <h2 style="border: none; color: #14a085;">MySQL Database Architecture</h2>
+                <p style="font-size: 1.2rem; color: #666; margin-top: 20px;">
+                    Complete database design and implementation for the MEDICO Online Medical Store Platform
+                </p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">5</span>
+                    <span>Database Tables</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">18+</span>
+                    <span>Product Records</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span>Normalized Design</span>
+                </div>
+            </div>
+            
+            <h2>Database Overview</h2>
+            <p>The MEDICO database is designed using MySQL to provide a robust, scalable, and secure foundation for the online medical store platform. The database follows normalization principles and implements proper relationships between entities.</p>
+            
+            <div class="highlight">
+                <strong>Database Name:</strong> medico_db<br>
+                <strong>Engine:</strong> MySQL 8.0+<br>
+                <strong>Character Set:</strong> UTF-8<br>
+                <strong>Collation:</strong> utf8_general_ci
+            </div>
+            
+            <h3>Key Features:</h3>
+            <ul>
+                <li>Normalized database design (3NF)</li>
+                <li>Foreign key constraints for data integrity</li>
+                <li>Secure password hashing</li>
+                <li>Timestamp tracking for all records</li>
+                <li>Optimized indexes for performance</li>
+                <li>ACID compliance for transactions</li>
+            </ul>
+        </div>
+
+        <!-- Page 2: Database Schema -->
+        <div class="page">
+            <h2>Database Schema</h2>
+            
+            <h3>1. Users Table</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Column</th>
+                            <th>Data Type</th>
+                            <th>Constraints</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>id</td>
+                            <td>INT</td>
+                            <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                            <td>Unique user identifier</td>
+                        </tr>
+                        <tr>
+                            <td>name</td>
+                            <td>VARCHAR(100)</td>
+                            <td>NOT NULL</td>
+                            <td>User's full name</td>
+                        </tr>
+                        <tr>
+                            <td>email</td>
+                            <td>VARCHAR(100)</td>
+                            <td>UNIQUE, NOT NULL</td>
+                            <td>User's email address</td>
+                        </tr>
+                        <tr>
+                            <td>phone</td>
+                            <td>VARCHAR(15)</td>
+                            <td>NOT NULL</td>
+                            <td>Contact phone number</td>
+                        </tr>
+                        <tr>
+                            <td>password</td>
+                            <td>VARCHAR(255)</td>
+                            <td>NOT NULL</td>
+                            <td>Hashed password</td>
+                        </tr>
+                        <tr>
+                            <td>address</td>
+                            <td>TEXT</td>
+                            <td>NOT NULL</td>
+                            <td>Delivery address</td>
+                        </tr>
+                        <tr>
+                            <td>created_at</td>
+                            <td>TIMESTAMP</td>
+                            <td>DEFAULT CURRENT_TIMESTAMP</td>
+                            <td>Account creation time</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>2. Products Table</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Column</th>
+                            <th>Data Type</th>
+                            <th>Constraints</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>id</td>
+                            <td>INT</td>
+                            <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                            <td>Product identifier</td>
+                        </tr>
+                        <tr>
+                            <td>name</td>
+                            <td>VARCHAR(100)</td>
+                            <td>NOT NULL</td>
+                            <td>Product name</td>
+                        </tr>
+                        <tr>
+                            <td>price</td>
+                            <td>DECIMAL(10,2)</td>
+                            <td>NOT NULL</td>
+                            <td>Product price in INR</td>
+                        </tr>
+                        <tr>
+                            <td>category</td>
+                            <td>VARCHAR(50)</td>
+                            <td>NOT NULL</td>
+                            <td>Product category</td>
+                        </tr>
+                        <tr>
+                            <td>image</td>
+                            <td>VARCHAR(255)</td>
+                            <td>NOT NULL</td>
+                            <td>Product image URL</td>
+                        </tr>
+                        <tr>
+                            <td>stock_quantity</td>
+                            <td>INT</td>
+                            <td>DEFAULT 100</td>
+                            <td>Available stock</td>
+                        </tr>
+                        <tr>
+                            <td>created_at</td>
+                            <td>TIMESTAMP</td>
+                            <td>DEFAULT CURRENT_TIMESTAMP</td>
+                            <td>Product addition time</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Page 3: Orders and Relationships -->
+        <div class="page">
+            <h3>3. Orders Table</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Column</th>
+                            <th>Data Type</th>
+                            <th>Constraints</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>id</td>
+                            <td>INT</td>
+                            <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                            <td>Order identifier</td>
+                        </tr>
+                        <tr>
+                            <td>user_id</td>
+                            <td>INT</td>
+                            <td>FOREIGN KEY, NOT NULL</td>
+                            <td>Reference to users.id</td>
+                        </tr>
+                        <tr>
+                            <td>customer_name</td>
+                            <td>VARCHAR(100)</td>
+                            <td>NOT NULL</td>
+                            <td>Customer name</td>
+                        </tr>
+                        <tr>
+                            <td>email</td>
+                            <td>VARCHAR(100)</td>
+                            <td>NOT NULL</td>
+                            <td>Customer email</td>
+                        </tr>
+                        <tr>
+                            <td>phone</td>
+                            <td>VARCHAR(15)</td>
+                            <td>NOT NULL</td>
+                            <td>Customer phone</td>
+                        </tr>
+                        <tr>
+                            <td>address</td>
+                            <td>TEXT</td>
+                            <td>NOT NULL</td>
+                            <td>Delivery address</td>
+                        </tr>
+                        <tr>
+                            <td>total</td>
+                            <td>DECIMAL(10,2)</td>
+                            <td>NOT NULL</td>
+                            <td>Order total amount</td>
+                        </tr>
+                        <tr>
+                            <td>status</td>
+                            <td>ENUM</td>
+                            <td>'Pending','Processing','Delivered'</td>
+                            <td>Order status</td>
+                        </tr>
+                        <tr>
+                            <td>created_at</td>
+                            <td>TIMESTAMP</td>
+                            <td>DEFAULT CURRENT_TIMESTAMP</td>
+                            <td>Order creation time</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>4. Order Items Table</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Column</th>
+                            <th>Data Type</th>
+                            <th>Constraints</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>id</td>
+                            <td>INT</td>
+                            <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                            <td>Item identifier</td>
+                        </tr>
+                        <tr>
+                            <td>order_id</td>
+                            <td>INT</td>
+                            <td>FOREIGN KEY, NOT NULL</td>
+                            <td>Reference to orders.id</td>
+                        </tr>
+                        <tr>
+                            <td>product_id</td>
+                            <td>INT</td>
+                            <td>FOREIGN KEY, NOT NULL</td>
+                            <td>Reference to products.id</td>
+                        </tr>
+                        <tr>
+                            <td>product_name</td>
+                            <td>VARCHAR(100)</td>
+                            <td>NOT NULL</td>
+                            <td>Product name snapshot</td>
+                        </tr>
+                        <tr>
+                            <td>quantity</td>
+                            <td>INT</td>
+                            <td>NOT NULL</td>
+                            <td>Ordered quantity</td>
+                        </tr>
+                        <tr>
+                            <td>price</td>
+                            <td>DECIMAL(10,2)</td>
+                            <td>NOT NULL</td>
+                            <td>Price at time of order</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>5. Suggestions Table</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Column</th>
+                            <th>Data Type</th>
+                            <th>Constraints</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>id</td>
+                            <td>INT</td>
+                            <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                            <td>Suggestion identifier</td>
+                        </tr>
+                        <tr>
+                            <td>medicine_name</td>
+                            <td>VARCHAR(100)</td>
+                            <td>NOT NULL</td>
+                            <td>Suggested medicine name</td>
+                        </tr>
+                        <tr>
+                            <td>category</td>
+                            <td>VARCHAR(50)</td>
+                            <td>NOT NULL</td>
+                            <td>Medicine category</td>
+                        </tr>
+                        <tr>
+                            <td>description</td>
+                            <td>TEXT</td>
+                            <td>NULL</td>
+                            <td>Additional details</td>
+                        </tr>
+                        <tr>
+                            <td>suggester_name</td>
+                            <td>VARCHAR(100)</td>
+                            <td>NOT NULL</td>
+                            <td>Customer name</td>
+                        </tr>
+                        <tr>
+                            <td>status</td>
+                            <td>ENUM</td>
+                            <td>'Pending','Approved','Rejected'</td>
+                            <td>Suggestion status</td>
+                        </tr>
+                        <tr>
+                            <td>created_at</td>
+                            <td>TIMESTAMP</td>
+                            <td>DEFAULT CURRENT_TIMESTAMP</td>
+                            <td>Suggestion time</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Page 4: API and Security -->
+        <div class="page">
+            <h2>API Endpoints</h2>
+            
+            <h3>Authentication API (auth.php)</h3>
+            <div class="code-block">
+POST /api/auth.php
+{
+  "action": "register",
+  "name": "John Doe",
+  "email": "john@example.com",
+  "phone": "9876543210",
+  "password": "securepassword",
+  "address": "123 Main St, City"
+}
+
+POST /api/auth.php
+{
+  "action": "login",
+  "email": "john@example.com",
+  "password": "securepassword"
+}
+            </div>
+            
+            <h3>Products API (products.php)</h3>
+            <div class="code-block">
+GET /api/products.php
+Response: {
+  "success": true,
+  "products": [
+    {
+      "id": 1,
+      "name": "Paracetamol 500mg",
+      "price": "25.00",
+      "category": "Pain Relief",
+      "image": "image_url",
+      "stock_quantity": 100
+    }
+  ]
+}
+            </div>
+            
+            <h3>Orders API (orders.php)</h3>
+            <div class="code-block">
+POST /api/orders.php
+{
+  "user_id": 1,
+  "customer": "John Doe",
+  "email": "john@example.com",
+  "phone": "9876543210",
+  "address": "123 Main St",
+  "total": 145.00,
+  "items": [
+    {
+      "id": 1,
+      "name": "Paracetamol 500mg",
+      "quantity": 2,
+      "price": 25.00
+    }
+  ]
+}
+
+PUT /api/orders.php
+{
+  "order_id": 1,
+  "status": "Processing"
+}
+            </div>
+            
+            <h2>Security Features</h2>
+            
+            <div class="highlight">
+                <strong>Password Security:</strong> All passwords are hashed using PHP's password_hash() function with bcrypt algorithm.
+            </div>
+            
+            <h3>Security Implementations:</h3>
+            <ul>
+                <li><strong>SQL Injection Prevention:</strong> All queries use prepared statements</li>
+                <li><strong>Password Hashing:</strong> Bcrypt with salt for secure password storage</li>
+                <li><strong>CORS Headers:</strong> Proper cross-origin resource sharing configuration</li>
+                <li><strong>Input Validation:</strong> Server-side validation for all user inputs</li>
+                <li><strong>Foreign Key Constraints:</strong> Database-level referential integrity</li>
+                <li><strong>Transaction Support:</strong> ACID compliance for order processing</li>
+            </ul>
+            
+            <h3>Database Indexes:</h3>
+            <div class="code-block">
+-- Performance optimization indexes
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX idx_products_category ON products(category);
+CREATE INDEX idx_orders_user_id ON orders(user_id);
+CREATE INDEX idx_orders_status ON orders(status);
+CREATE INDEX idx_order_items_order_id ON order_items(order_id);
+            </div>
+        </div>
+    </div>
+</body>
+</html>

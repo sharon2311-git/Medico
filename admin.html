@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDICO Admin - Order Management</title>
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MEDICO Admin</div>
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#orders">Orders</a></li>
+                <li><a href="#suggestions">Suggestions</a></li>
+                <li><a href="index.html">Customer Site</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="dashboard" class="dashboard">
+            <h1>Admin Dashboard</h1>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Orders</h3>
+                    <span id="total-orders">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Orders</h3>
+                    <span id="pending-orders">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Revenue</h3>
+                    <span id="total-revenue">₹0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="orders" class="orders">
+            <h2>Customer Orders</h2>
+            <div class="orders-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-tbody">
+                        <!-- Orders will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="suggestions" class="suggestions-admin">
+            <h2>Medicine Suggestions</h2>
+            <div class="suggestions-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Medicine Name</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Suggested By</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="suggestions-tbody">
+                        <!-- Suggestions will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
